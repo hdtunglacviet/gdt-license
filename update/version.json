@@ -1,0 +1,17 @@
+{
+    "product":  "GDT Local",
+    "channel":  "stable",
+    "latest_version":  "26.12.02",
+    "minimum_supported_version":  "26.10.01",
+    "release_date":  "2026-12-02",
+    "mandatory":  true,
+    "installer":  {
+                      "filename":  "GDT_Local_Setup_26.12.02.exe",
+                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v26.12.02/GDT_Local_Setup_26.12.02.exe",
+                      "size_bytes":  149408062,
+                      "sha256":  "c63be3762762207e0cadfb85440320e7410690938b4592081b33da2d4ecfd1d3"
+                  },
+    "release_notes":  [
+                          "Cap nhat GDT Local 26.12.02"
+                      ]
+}
