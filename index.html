@@ -19,11 +19,20 @@
 .mobile-cta{display:none}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}.mock{max-width:620px;margin:auto}.pain-grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px}.audience{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.cta-box{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.wrap{width:min(100% - 30px,1160px)}.topbar .wrap{justify-content:center}.nav{height:65px}.navlinks a:not(.btn){display:none}.brand{font-size:18px}.hero{padding:60px 0}.hero h1{font-size:39px}.hero p{font-size:16px}.hero-points{gap:10px 18px}.section{padding:60px 0}.pain-grid,.feature-grid,.workflow,.contact{grid-template-columns:1fr}.feature{padding:20px}.mock{padding:8px}.mock-body{padding:11px}.mock-table{font-size:9px}.mock-table th,.mock-table td{padding:7px 3px}.cta{padding:55px 0}.cta h2{font-size:29px}.mobile-cta{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:10}.mobile-cta .btn{width:100%;box-shadow:0 8px 30px #10233f44}footer{padding-bottom:90px}}
+
+/* YouTube Shorts – vertical video */
+.video-section{background:var(--soft,#f5f8fc)}
+.video-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:34px;align-items:center}
+.video-copy p{max-width:620px}
+.short-frame{width:100%;max-width:360px;justify-self:center;aspect-ratio:9/16;border:0;border-radius:18px;overflow:hidden;background:#101828;box-shadow:0 18px 48px rgba(16,35,63,.18)}
+.short-frame iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){.video-wrap{grid-template-columns:1fr;gap:22px}.short-frame{max-width:min(100%,340px)}}
+
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap"><span>GIẢI PHÁP HỖ TRỢ KẾ TOÁN TRÊN WINDOWS</span><span>GDT Local · Phiên bản theo chính sách bản quyền hiện hành</span></div></div>
-<header class="wrap nav"><a class="brand" href="#top"><span class="logo">G</span><span>GDT LOCAL</span></a><nav class="navlinks"><a href="#features">Tính năng</a><a href="#screenshots">Hình ảnh</a><a href="#workflow">Cách hoạt động</a><a href="#audience">Đối tượng</a><a href="huong-dan-su-dung.html">Hướng dẫn sử dụng</a><a class="btn btn-primary" href="#contact">Nhận tư vấn</a></nav></header>
+<header class="wrap nav"><a class="brand" href="#top"><span class="logo">G</span><span>GDT LOCAL</span></a><nav class="navlinks"><a href="#features">Tính năng</a><a href="#video-gioi-thieu">Video</a><a href="#screenshots">Hình ảnh</a><a href="#workflow">Cách hoạt động</a><a href="#audience">Đối tượng</a><a href="huong-dan-su-dung.html">Hướng dẫn sử dụng</a><a class="btn btn-primary" href="#contact">Nhận tư vấn</a></nav></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow"><i class="dot"></i> TRỢ LÝ DỮ LIỆU THUẾ CHO KẾ TOÁN</div><h1>Đừng mất hàng giờ để <span>thu thập hóa đơn</span> và tìm hồ sơ thuế.</h1><p>GDT Local giúp kế toán tra cứu, đồng bộ và lưu trữ hóa đơn điện tử; xuất bảng kê Excel; tra cứu hồ sơ, tờ khai và thông báo XML từ DVC/ETAX – tập trung theo từng mã số thuế trên máy tính Windows.</p><div class="hero-actions"><a class="btn btn-primary" href="#contact">Tư vấn và trải nghiệm <span aria-hidden="true">&nbsp;→</span></a><a class="btn btn-outline" href="#screenshots">Xem giao diện</a><a class="btn btn-outline" href="huong-dan-su-dung.html">Hướng dẫn sử dụng</a><a class="btn btn-outline" href="https://drive.google.com/drive/folders/12k_wJaOF6xCQo_cJpvQlJSyam1aPtN4p?usp=sharing" target="_blank" rel="noopener">Tải phần mềm</a></div><div class="hero-points"><span>Quản lý dữ liệu theo MST</span><span>Lưu trữ cục bộ</span><span>Hỗ trợ xuất Excel</span></div></div>
 <div class="mock" aria-label="Minh họa giao diện danh sách hóa đơn"><div class="mock-head"><span>GDT LOCAL / QUẢN LÝ HÓA ĐƠN</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="mock-body"><div class="mock-title">MST ĐANG LÀM VIỆC</div><div class="mock-sub">Dữ liệu minh họa giao diện · Không phải dữ liệu khách hàng</div><div class="mock-stats"><div class="stat"><b>1.248</b><small>Hóa đơn mua vào</small></div><div class="stat"><b>836</b><small>Hóa đơn bán ra</small></div><div class="stat"><b>92%</b><small>Đã có chi tiết*</small></div></div><table class="mock-table"><thead><tr><th>NGÀY</th><th>SỐ HÓA ĐƠN</th><th>ĐỐI TÁC</th><th>TRẠNG THÁI</th></tr></thead><tbody><tr><td>12/11/2026</td><td>0000128</td><td>Công ty A</td><td><span class="status">Đã đồng bộ</span></td></tr><tr><td>10/11/2026</td><td>0000127</td><td>Công ty B</td><td><span class="status">Đã đồng bộ</span></td></tr><tr><td>08/11/2026</td><td>0000126</td><td>Nhà cung cấp C</td><td><span class="status">Đã đồng bộ</span></td></tr><tr><td>06/11/2026</td><td>0000125</td><td>Khách hàng D</td><td><span class="status">Đã đồng bộ</span></td></tr></tbody></table></div></div></div></section>
@@ -36,6 +45,27 @@
 <article class="feature"><div class="num">05</div><div><h3>Tra cứu hồ sơ DVC / ETAX</h3><p>Tra cứu hồ sơ đã nộp và tải XML tờ khai, XML thông báo theo nguồn đã chọn.</p><ul><li>Danh sách hồ sơ, kỳ tính thuế và trạng thái tải XML.</li><li>Mở thư mục lưu hồ sơ theo MST.</li></ul></div></article>
 <article class="feature"><div class="num">06</div><div><h3>Lưu trữ và sao lưu dữ liệu</h3><p>Dữ liệu làm việc được lưu trên máy tính Windows theo cấu trúc riêng của từng MST.</p><ul><li>Database SQLite, ZIP, HTML/XML/PDF tùy nghiệp vụ.</li><li>Có quy trình sao lưu và khôi phục dữ liệu.</li></ul></div></article>
 </div></div></section>
+
+
+<section class="section video-section" id="video-gioi-thieu">
+  <div class="wrap video-wrap">
+    <div class="video-copy">
+      <div class="kicker">Video giới thiệu</div>
+      <h2>Xem GDT Local hoạt động thực tế</h2>
+      <p>Video ngắn giới thiệu phần mềm GDT Local, giúp bạn hình dung nhanh các thao tác tra cứu, tải hóa đơn và hồ sơ thuế.</p>
+      <div class="resource-links">
+        <a class="btn btn-primary" href="https://youtube.com/shorts/R3bXTH8HupU?feature=share" target="_blank" rel="noopener">Xem video trên YouTube</a>
+      </div>
+    </div>
+    <div class="short-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/R3bXTH8HupU"
+        title="Video giới thiệu phần mềm GDT Local" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
 
 <section class="section section-soft" id="screenshots">
 <div class="wrap">
