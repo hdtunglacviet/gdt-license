@@ -1,17 +1,17 @@
 {
     "product":  "GDT Local",
     "channel":  "stable",
-    "latest_version":  "26.12.02",
-    "minimum_supported_version":  "26.10.01",
-    "release_date":  "2026-12-02",
+    "latest_version":  "2026.12.04",
+    "minimum_supported_version":  "2026.12.01",
+    "release_date":  "2026-12-04",
     "mandatory":  true,
     "installer":  {
-                      "filename":  "GDT_Local_Setup_26.12.02.exe",
-                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v26.12.02/GDT_Local_Setup_26.12.02.exe",
-                      "size_bytes":  149408062,
-                      "sha256":  "c63be3762762207e0cadfb85440320e7410690938b4592081b33da2d4ecfd1d3"
+                      "filename":  "GDT_Local_Setup_2026.12.04.exe",
+                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v2026.12.04/GDT_Local_Setup_2026.12.04.exe",
+                      "size_bytes":  152578425,
+                      "sha256":  "e705d252c89b3e8a6199b95c28537b8fc0f750503d8f3877500a1b1d9c7dc734"
                   },
     "release_notes":  [
-                          "Cap nhat GDT Local 26.12.02"
+                          "Cap nhat GDT Local 2026.12.04"
                       ]
 }
