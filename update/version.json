@@ -7,7 +7,7 @@
     "mandatory":  false,
     "installer":  {
                       "filename":  "GDT_Local_Setup_2026.12.19.exe",
-                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v2016.12.19/GDT_Local_Setup_2026.12.19.exe",
+                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v2026.12.19/GDT_Local_Setup_2026.12.19.exe",
                       "size_bytes":  182054799,
                       "sha256":  "97bb43187b791fc229247348c113559b90732d65718ba851044d9c9df0e8eae0"
                   },
