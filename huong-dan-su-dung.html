@@ -1,126 +1,182 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GDT Local – Hướng dẫn sử dụng</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hướng dẫn sử dụng GDT Local dành cho người mới bắt đầu.">
+<title>Hướng dẫn sử dụng GDT Local</title>
 <style>
-:root{--navy:#172b4d;--blue:#2878d0;--green:#239b72;--bg:#f3f6fa;--panel:#fff;--line:#dce3ec;--text:#243247;--muted:#63748a;--warn:#fff5e8;--danger:#fff0f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Segoe UI",Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--navy),#284d78);color:white;padding:34px 22px}header .wrap,main{max-width:1120px;margin:auto}header h1{margin:0 0 8px;font-size:30px}header p{margin:0;color:#d9e5f4}.meta{font-size:13px;opacity:.9}
-main{padding:24px 18px 60px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}nav,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 14px #172b4d0a}nav{padding:16px;position:sticky;top:16px}nav strong{display:block;margin-bottom:8px;color:var(--navy)}nav a{display:block;color:var(--blue);text-decoration:none;padding:4px 0;font-size:14px}nav a:hover{text-decoration:underline}.content{min-width:0}.card{padding:22px;margin-bottom:18px}h2{font-size:22px;color:var(--navy);margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}h3{font-size:17px;color:var(--navy);margin:20px 0 8px}p{margin:8px 0}ul,ol{padding-left:24px}li{margin:5px 0}code{background:#eef2f7;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:.92em}.note,.warning,.danger{padding:13px 15px;border-radius:8px;margin:12px 0}.note{background:#eaf3fc;border-left:4px solid var(--blue)}.warning{background:var(--warn);border-left:4px solid #d88924}.danger{background:var(--danger);border-left:4px solid #c94c4c}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#edf2f8;color:var(--navy)}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;padding:8px 10px 8px 46px;position:relative}.steps li:before{content:counter(step);position:absolute;left:4px;top:7px;background:var(--blue);color:white;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-weight:700}.pill{display:inline-block;background:#eaf6f1;color:#167653;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:700}.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
-.figure{margin:16px 0;padding:10px;background:#f7f9fc;border:1px solid var(--line);border-radius:10px}
-.figure img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#fff;border:1px solid #e5eaf1;border-radius:6px}
+:root{--navy:#17365d;--blue:#1769aa;--blue2:#eaf3fc;--ink:#243247;--muted:#64748b;--line:#d9e2ec;--bg:#f4f7fb;--white:#fff;--green:#137547;--amber:#925b00;--red:#a52a2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#12345a,#1769aa);color:white;padding:38px 20px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;opacity:.8;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:8px 0 12px}header p{max-width:850px;margin:0;color:#e7f1fb}
+.wrap{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:16px;align-self:start;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 32px);overflow:auto}
+nav strong{display:block;color:var(--navy);margin-bottom:8px}nav a{display:block;text-decoration:none;color:#42536b;padding:5px 7px;border-radius:6px;font-size:13px}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:18px;box-shadow:0 3px 12px rgba(22,44,70,.035)}
+h2{font-size:23px;color:var(--navy);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;color:#214b78;margin:22px 0 8px}h4{font-size:15px;color:#29435f;margin:16px 0 6px}
+p{margin:8px 0 12px}ul,ol{padding-left:23px}li{margin:5px 0}
+.note,.warning,.success{border-left:4px solid var(--blue);background:#f0f6fc;padding:12px 15px;margin:14px 0;border-radius:0 8px 8px 0}
+.warning{border-color:#d08a18;background:#fff8e8}.success{border-color:#25865a;background:#eef9f2}
+.figure{margin:18px 0;padding:12px;background:#f7f9fc;border:1px solid var(--line);border-radius:10px}
+.figure img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;background:white;border:1px solid #e5eaf1;border-radius:6px}
 .figure figcaption{font-size:13px;color:var(--muted);padding:8px 4px 0}
-.figure a{color:var(--blue);text-decoration:none}
-.doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.doc-actions a{display:inline-block;padding:9px 14px;border-radius:7px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
-.doc-actions a.secondary{background:#eaf3fc;color:var(--navy);border:1px solid var(--line)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static}header h1{font-size:24px}.card{padding:17px}table{display:block;overflow-x:auto}}
-@media print{body{background:white;font-size:12px}header{padding:15px;background:white;color:#111;border-bottom:2px solid #333}header p{color:#333}main{padding:0}.layout{display:block}nav{display:none}.card{box-shadow:none;border:0;border-bottom:1px solid #bbb;padding:12px 0;break-inside:avoid}a{color:#111;text-decoration:none}}
-</style></head>
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#edf3f9;color:var(--navy)}
+code{background:#eef2f7;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:.92em}
+kbd{border:1px solid #cbd5e1;border-bottom-width:2px;padding:1px 5px;border-radius:4px;background:#fff}
+.btnlink{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:9px 14px;border-radius:7px;font-weight:600;margin:5px 6px 5px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:2px}nav strong{grid-column:1/-1}h1{font-size:28px}.card{padding:18px}}
+@media print{body{background:white}.wrap{display:block;max-width:none}nav{display:none}.card{box-shadow:none;break-inside:avoid}header{background:#17365d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
 <body>
-<header><div class="wrap"><div class="meta">TÀI LIỆU NGƯỜI DÙNG · GDT LOCAL</div><h1>Hướng dẫn sử dụng GDT Local</h1><p>Tra cứu, đồng bộ, lưu trữ hóa đơn điện tử và tải hồ sơ thuế XML theo từng mã số thuế.</p></div></header>
-<main><div class="layout">
-<nav><strong>Nội dung</strong>
-<a href="../index.html">← Quay lại trang giới thiệu</a><a href="#overview">1. Tổng quan</a><a href="#first">2. Bắt đầu và chọn công ty</a><a href="#license">3. Đăng ký bản quyền/thiết bị</a><a href="#gdtlogin">4. Đăng nhập GDT</a><a href="#invoice">5. Tra cứu và đồng bộ hóa đơn</a><a href="#detail">6. Chi tiết và ZIP</a><a href="#period">7. Kỳ kê khai và bảng kê</a><a href="#tthc">8. Tờ khai thuế DVC/ETAX</a><a href="#files">9. Dữ liệu và sao lưu</a><a href="#trouble">10. Xử lý sự cố</a><a href="#safety">11. Lưu ý an toàn</a>
+<header><div class="hero"><div class="eyebrow">Tài liệu dành cho người mới bắt đầu</div><h1>HƯỚNG DẪN SỬ DỤNG GDT LOCAL</h1><p>Hướng dẫn từng bước từ đăng ký MST, kích hoạt bản quyền, đăng nhập cổng Thuế, tải hóa đơn, xử lý dữ liệu, xuất bảng kê đến tải tờ khai và giấy nộp tiền.</p></div></header>
+<div class="wrap">
+<nav>
+<strong>MỤC LỤC</strong>
+<a href="#intro">1. GDT Local là gì?</a><a href="#prepare">2. Chuẩn bị trước khi dùng</a><a href="#register">3. Đăng ký DEMO/bản quyền</a><a href="#company">4. Chọn và chuyển MST</a><a href="#invoice-login">5. Đăng nhập GDT</a><a href="#download">6. Tải danh sách hóa đơn</a><a href="#detail">7. Tải chi tiết và ZIP</a><a href="#process">8. Xử lý hóa đơn</a><a href="#reports">9. Xuất báo cáo Excel</a><a href="#tax">10. Tải tờ khai và thông báo</a><a href="#payment">11. Tải giấy nộp tiền</a><a href="#backup">12. Dữ liệu và sao lưu</a><a href="#trouble">13. Xử lý sự cố</a><a href="#limits">14. Lưu ý quan trọng</a><a href="#update">15. Kiểm tra và cập nhật phiên bản</a>
 </nav>
-<div class="content">
-<section class="card" id="overview"><h2>1. Tổng quan</h2>
-<p>GDT Local là ứng dụng desktop Windows hỗ trợ làm việc với cổng hóa đơn điện tử GDT và các cổng hồ sơ thuế DVC/ETAX. Mỗi lần chỉ có <b>một MST đang hoạt động</b>; dữ liệu hóa đơn, hồ sơ và file được phân tách theo MST.</p>
-<ul><li>Đăng nhập GDT và tra cứu hóa đơn mua vào/bán ra.</li><li>Đồng bộ danh sách hóa đơn, tải chi tiết và tải file ZIP.</li><li>Quản lý kỳ kê khai, xuất bảng kê mua vào/bán ra và bảng kê giảm thuế 8% theo quyền license.</li><li>Tra cứu hồ sơ thuế, tải XML tờ khai và thông báo từ DVC hoặc ETAX.</li></ul>
-<div class="warning"><b>Phạm vi:</b> Phần mềm hỗ trợ thu thập và tổng hợp dữ liệu. Kế toán vẫn phải kiểm tra nội dung, điều kiện khấu trừ/giảm thuế và tính hợp lệ của chứng từ. Phần mềm không tự động nộp tờ khai.</div></section>
-
-<section class="card" id="first"><h2>2. Bắt đầu và chọn công ty</h2>
-<ol class="steps"><li>Mở GDT Local từ shortcut hoặc chạy <code>GDT_Local.exe</code>.</li><li>Ứng dụng mở tab <b>CHỌN CÔNG TY</b>. Danh sách thể hiện các MST đã được khai báo trên máy.</li><li>Chọn đúng công ty/MST cần làm việc. Không chọn MST khác với tài khoản thuế đang sử dụng.</li><li>Chờ ứng dụng kiểm tra bản quyền và quyền của thiết bị. Nếu hợp lệ, thanh <b>MST ĐANG LÀM VIỆC</b> xuất hiện và các tab nghiệp vụ được mở.</li></ol>
-<div class="note">Khi khởi động, ứng dụng không tự mở dữ liệu của MST lần trước. Dữ liệu chỉ được nạp sau khi người dùng chọn MST và bước kiểm tra license thành công.</div>
-<p>Để chuyển sang công ty khác, chờ mọi tác vụ tải/đồng bộ kết thúc, sau đó bấm <b>CHUYỂN MST</b>. Ứng dụng đưa bạn về màn hình chọn công ty và xóa ngữ cảnh MST đang hoạt động khỏi giao diện.</p>
+<main>
+<section class="card" id="intro"><h2>1. GDT Local là gì?</h2>
+<p>GDT Local là phần mềm Windows hỗ trợ kế toán tra cứu, đồng bộ, lưu trữ và xử lý dữ liệu hóa đơn điện tử; tra cứu hồ sơ đã nộp và tải XML tờ khai/thông báo từ các cổng Thuế; đồng thời tải dữ liệu giấy nộp tiền theo chức năng được cung cấp trong phiên bản.</p>
+<ul><li>Quản lý nhiều mã số thuế trong danh sách, nhưng <b>chỉ làm việc với một MST đang hoạt động tại một thời điểm</b>.</li><li>Tải hóa đơn mua vào, bán ra, hóa đơn điện tử và hóa đơn máy tính tiền (SCO).</li><li>Tải chi tiết hàng hóa, lưu file ZIP và dữ liệu hóa đơn tại máy tính.</li><li>Gán kỳ kê khai, phân loại phương thức thanh toán, đánh dấu nhập kho/xuất kho.</li><li>Xuất bảng kê mua vào, bán ra và bảng kê giảm thuế GTGT 8% theo phạm vi tính năng của license.</li><li>Tra cứu hồ sơ DVC/ETAX, tải XML tờ khai/thông báo và giấy nộp tiền.</li></ul>
+<div class="note"><b>Nguyên tắc sử dụng:</b> GDT Local là công cụ hỗ trợ lấy và tổ chức dữ liệu. Phần mềm không tự động nộp tờ khai, không thay thế kế toán kiểm tra chứng từ và không đưa ra kết luận pháp lý rằng hóa đơn/chi phí đủ điều kiện khấu trừ hoặc giảm thuế.</div>
 </section>
 
-<section class="card" id="license"><h2>3. Đăng ký bản quyền và thiết bị</h2>
-<h3>3.1. Đăng ký MST/gói sử dụng</h3>
-<p>Nếu MST chưa có license, mở chức năng <b>ĐĂNG KÝ BẢN QUYỀN</b>. Với đăng ký DEMO, màn hình có các trường và thao tác như hình dưới đây:</p>
-<figure class="figure"><a href="assets/screenshots/05-dang-ky-demo.png" target="_blank" rel="noopener"><img src="assets/screenshots/05-dang-ky-demo.png" alt="Màn hình đăng ký mã số thuế và gói bản quyền DEMO GDT Local" loading="lazy"></a><figcaption>Màn hình đăng ký mã số thuế và gói bản quyền GDT Local. Nhấn vào ảnh để xem kích thước đầy đủ.</figcaption></figure>
-<h3>3.1.1. Đăng ký gói DEMO</h3>
-<ol>
-<li>Nhập <b>Mã số thuế</b> của đơn vị cần đăng ký. Kiểm tra kỹ từng chữ số trước khi tiếp tục.</li>
-<li>Tại <b>Chọn Plan Code</b>, chọn <b>DEMO</b> nếu muốn đăng ký dùng thử.</li>
-<li>Đọc phần <b>Nội dung Plan Code</b>. Theo thông tin hiển thị trên màn hình trong ảnh: DEMO dùng thử 3 tháng kể từ ngày kích hoạt, 1 thiết bị, miễn phí; kích hoạt tự động cấp license và kích hoạt máy đầu tiên; tính năng áp dụng theo chính sách DEMO.</li>
-<li>Nhập <b>Tên đơn vị</b>. Đây là trường bắt buộc; nhập tên đơn vị tương ứng với MST.</li>
-<li>Nhập <b>Người liên hệ</b>, <b>Số điện thoại</b> và <b>Email</b> để tác giả có thông tin hỗ trợ khi cần.</li>
-<li>Kiểm tra lại thông tin rồi bấm <b>ĐĂNG KÝ DEMO</b>. Không bấm nhiều lần liên tiếp khi ứng dụng đang xử lý.</li>
-<li>Chờ ứng dụng phản hồi. Hệ thống kiểm tra điều kiện đăng ký ở License Server; thông báo “DEMO được cấp tự động nếu MST đủ điều kiện” có nghĩa việc cấp DEMO phụ thuộc kết quả kiểm tra của server.</li>
-</ol>
-<div class="note"><b>Sau khi đăng ký thành công:</b> quay lại bước chọn MST/kiểm tra bản quyền theo thông báo của ứng dụng. Nếu license được cấp nhưng thiết bị chưa được cấp quyền, thực hiện mục 3.2 – Đăng ký thiết bị.</div>
-<div class="warning"><b>Lưu ý:</b> thông tin 3 tháng, 1 thiết bị và miễn phí là nội dung hiển thị trên form DEMO trong ảnh cung cấp. Quyền thực tế, thời hạn và điều kiện đủ tư cách nhận DEMO vẫn do License Server quyết định. Không thể suy ra mọi MST đều được cấp DEMO.</div>
-<p>Form yêu cầu các thông tin: mã số thuế, gói bản quyền, tên đơn vị, người liên hệ, số điện thoại và email.</p>
-<ul><li>Mã số thuế và tên đơn vị.</li><li>Gói bản quyền: DEMO, STANDARD hoặc PRO.</li><li>Người liên hệ, số điện thoại và email.</li></ul>
-<table><thead><tr><th>Gói</th><th>Thông tin mô tả trên client</th><th>Quy trình</th></tr></thead><tbody><tr><td>DEMO</td><td>3 tháng, 1 thiết bị, miễn phí</td><td>Đăng ký tự phục vụ; server kiểm tra điều kiện và cấp tự động nếu đủ điều kiện.</td></tr><tr><td>STANDARD</td><td>12 tháng, tối đa 2 thiết bị</td><td>Gửi yêu cầu để tác giả xác nhận thanh toán và phê duyệt.</td></tr><tr><td>PRO</td><td>36 tháng, tối đa 5 thiết bị</td><td>Gửi yêu cầu để tác giả xác nhận thanh toán và phê duyệt.</td></tr></tbody></table>
-<div class="warning">Thời hạn, số thiết bị và quyền tính năng thực tế do License Server quyết định. Một MST chỉ được cấp DEMO một lần theo chính sách server. Không gửi lại yêu cầu nhiều lần hoặc xóa dữ liệu đăng ký cũ để thử cấp lại.</div>
-<h3>3.2. Đăng ký thiết bị</h3><ol><li>Nếu license hợp lệ nhưng máy hiện tại chưa được cấp quyền, chọn <b>ĐĂNG KÝ THIẾT BỊ</b>.</li><li>Ứng dụng gửi yêu cầu kèm định danh thiết bị đến License Server.</li><li>Chờ kết quả. Với gói cần duyệt thủ công, liên hệ tác giả và chờ trạng thái được phê duyệt.</li><li>Sau khi được cấp quyền, chọn lại MST để kiểm tra và vào màn hình làm việc.</li></ol>
-<p>Nút <b>CHUYỂN ĐỔI BẢN QUYỀN</b> dùng để gửi yêu cầu đổi/gia hạn gói theo quy trình hiển thị. Không tự sửa sheet license để khắc phục lỗi.</p></section>
+<section class="card" id="prepare"><h2>2. Chuẩn bị trước khi sử dụng</h2>
+<ol><li>Máy tính Windows 10/11 có kết nối Internet ổn định.</li><li>Mã số thuế của doanh nghiệp/hộ kinh doanh cần thao tác.</li><li>Tài khoản và mật khẩu đăng nhập hệ thống hóa đơn điện tử GDT.</li><li>Tài khoản Dịch vụ công Thuế/ETAX nếu cần tải tờ khai hoặc giấy nộp tiền.</li><li>Điện thoại/email liên hệ để đăng ký DEMO hoặc yêu cầu bản quyền.</li><li>Quyền truy cập thư mục lưu dữ liệu trên máy.</li></ol>
+<div class="warning"><b>Không gửi cho người khác:</b> mật khẩu, mã CAPTCHA, cookie, token đăng nhập, file dữ liệu kế toán hoặc file sao lưu chứa dữ liệu khách hàng. Khi cần hỗ trợ, chỉ cung cấp MST và ảnh lỗi đã che thông tin nhạy cảm.</div>
+</section>
 
-<section class="card" id="gdtlogin"><h2>4. Đăng nhập hệ thống hóa đơn điện tử GDT</h2>
-<figure class="figure"><a href="assets/screenshots/02-tai-hoa-don.png" target="_blank" rel="noopener"><img src="assets/screenshots/02-tai-hoa-don.png" alt="Giao diện tải hóa đơn GDT Local" loading="lazy"></a><figcaption>Giao diện đăng nhập GDT, chọn khoảng thời gian và loại hóa đơn cần tải.</figcaption></figure>
-<ol class="steps"><li>Vào tab <b>TẢI HÓA ĐƠN</b>.</li><li>Kiểm tra MST đang làm việc trên thanh ngữ cảnh.</li><li>Nhập mật khẩu GDT vào ô <b>Mật khẩu GDT</b>. Nếu muốn lưu trên máy, tick tùy chọn lưu thông tin đăng nhập.</li><li>Bấm <b>ĐĂNG NHẬP LẠI</b>. Khi cổng yêu cầu CAPTCHA, nhập đúng nội dung CAPTCHA hiển thị và xác nhận.</li><li>Chờ thông báo đăng nhập thành công trước khi tải dữ liệu.</li></ol>
-<div class="danger">Không gửi mật khẩu hoặc CAPTCHA cho người hỗ trợ. Không lưu mật khẩu trên máy dùng chung nếu chưa được phép.</div>
-<p>Nếu phiên đăng nhập hết hạn hoặc GDT trả lỗi 401/403, hãy đăng nhập lại. Nếu gặp HTTP 429, dừng thao tác và chờ trước khi thử lại; không bấm tải liên tục.</p></section>
+<section class="card" id="register"><h2>3. Đăng ký DEMO hoặc gói bản quyền</h2>
+<p>Khi MST chưa có license, mở chức năng đăng ký bản quyền từ màn hình chọn công ty hoặc thông báo bản quyền của ứng dụng.</p>
+<figure class="figure"><img src="huong-dan-assets/05-dang-ky-demo.png" alt="Màn hình đăng ký DEMO GDT Local"><figcaption>Hình 1. Màn hình đăng ký mã số thuế và gói bản quyền. Giao diện thực tế có thể thay đổi theo phiên bản.</figcaption></figure>
+<h3>3.1. Đăng ký DEMO</h3><ol><li>Nhập MST. Kiểm tra đủ chữ số, không nhập nhầm MST của đơn vị khác.</li><li>Chọn <b>DEMO</b> tại mục Plan Code.</li><li>Đọc nội dung gói hiển thị. Chính sách client đang mô tả DEMO 3 tháng, 1 thiết bị, miễn phí; điều kiện thực tế do License Server xác nhận.</li><li>Nhập Tên đơn vị, Người liên hệ, Số điện thoại và Email nếu các trường được hiển thị.</li><li>Nhấn <b>ĐĂNG KÝ DEMO</b> một lần và chờ phản hồi. Không nhấn liên tục khi ứng dụng đang xử lý.</li><li>Nếu được cấp thành công, phần mềm xác minh license và thiết bị rồi mới mở dữ liệu MST.</li></ol>
+<h3>3.2. Gửi yêu cầu STANDARD/PRO</h3><ol><li>Chọn gói phù hợp theo bảng thông tin hiển thị trong ứng dụng.</li><li>Nhập đầy đủ MST, tên đơn vị, người liên hệ, số điện thoại và email.</li><li>Nhấn <b>GỬI YÊU CẦU</b>.</li><li>Đợi trạng thái yêu cầu. STANDARD/PRO không tự động được cấp chỉ vì đã gửi form; ICT cần xác nhận thanh toán và phê duyệt license.</li></ol>
+<h3>3.3. Đăng ký thiết bị</h3><p>Nếu license đã tồn tại nhưng máy hiện tại chưa được cấp quyền, nhấn <b>ĐĂNG KÝ THIẾT BỊ</b> theo hướng dẫn trên màn hình. Chờ ICT phê duyệt nếu trạng thái yêu cầu là chờ duyệt. Không gửi lặp yêu cầu khi một yêu cầu đang chờ xử lý.</p>
+<div class="note">Một MST chỉ được nhận DEMO một lần theo chính sách License Server. Thời hạn, số thiết bị, giá và tính năng thực tế do cấu hình máy chủ bản quyền quyết định; nội dung trên form chỉ giúp người dùng tham khảo.</div>
+</section>
 
-<section class="card" id="invoice"><h2>5. Tra cứu và đồng bộ hóa đơn</h2>
-<figure class="figure"><a href="assets/screenshots/03-xu-ly-hoa-don.png" target="_blank" rel="noopener"><img src="assets/screenshots/03-xu-ly-hoa-don.png" alt="Giao diện xử lý danh sách hóa đơn mua vào GDT Local" loading="lazy"></a><figcaption>Màn hình xử lý hóa đơn: danh sách, trạng thái, kỳ kê khai, bộ lọc và tổng hợp số tiền.</figcaption></figure>
-<h3>5.1. Chọn phạm vi dữ liệu</h3><ol><li>Trong khu vực <b>KỲ DỮ LIỆU CẦN TẢI</b>, chọn <b>Từ ngày</b> và <b>Đến</b>.</li><li>Chọn loại hóa đơn: <b>Mua vào</b>, <b>Bán ra</b>, <b>HĐ điện tử</b>, <b>HĐ máy tính tiền</b> theo nhu cầu.</li><li>Kiểm tra lại MST, ngày và các loại đã chọn.</li><li>Bấm <b>TẢI DỮ LIỆU HÓA ĐƠN</b> và chờ tiến độ hoàn tất.</li></ol>
-<p>Ứng dụng có bảng đối chiếu tải hóa đơn theo tháng. Bảng thể hiện số lượng theo từng loại và số liệu nguồn GDT khi có. Nếu tháng chưa có số tổng GDT hoặc dữ liệu chưa đủ, không coi đối chiếu là hoàn tất.</p>
-<h3>5.2. Xem và lọc hóa đơn</h3><ul><li>Chuyển giữa khu vực mua vào và bán ra theo tab con.</li><li>Dùng các ô lọc/bộ lọc trên lưới để tìm hóa đơn theo dữ liệu hiển thị.</li><li>Dùng phân trang để xem các dòng tiếp theo.</li><li>Kiểm tra ngày hóa đơn, đối tác, tiền trước thuế, tiền thuế và tổng thanh toán.</li><li>Các nhãn trạng thái nguồn GDT và trạng thái tải là các thông tin khác nhau; không dùng một trạng thái để suy ra trạng thái còn lại.</li></ul>
-<div class="note"><b>Ngày hóa đơn:</b> Ứng dụng ưu tiên ngày đọc được từ trường ngày lập trong XML (nếu đã có và hợp lệ); khi chưa có XML phù hợp có thể dùng ngày dữ liệu JSON làm tạm. Ngày hiển thị có thể được xác minh/cập nhật khi ZIP/XML được tải về.</div>
-<h3>5.3. Đối chiếu và kiểm tra</h3><p>Trước khi xuất bảng kê, nên kiểm tra các hóa đơn điều chỉnh/thay thế/hủy, trạng thái xử lý, đối tác, MST, ngày, số tiền và kỳ kê khai. Trạng thái kiểm tra nội bộ hiện có thể là <b>Chưa kiểm tra</b>; đây không phải kết luận tự động về tính hợp lệ.</p></section>
+<section class="card" id="company"><h2>4. Chọn công ty/MST và chuyển MST</h2>
+<ol><li>Khởi động GDT Local. Màn hình chọn công ty hiển thị danh sách MST đã khai báo trên máy.</li><li>Chọn đúng dòng công ty cần làm việc.</li><li>Ứng dụng kiểm tra license và trạng thái thiết bị. Chỉ khi được xác nhận mới mở các màn hình nghiệp vụ.</li><li>Kiểm tra thanh thông tin trên đầu cửa sổ: MST đang làm việc và tên đơn vị.</li></ol>
+<p>Khi cần làm công ty khác, nhấn <b>CHUYỂN MST</b>, chọn MST mới và đợi ứng dụng chuyển ngữ cảnh. Dữ liệu từng MST được tách riêng.</p>
+<div class="warning"><b>Không chuyển MST khi đang tải hóa đơn, tải XML, tải ZIP hoặc tra cứu nền.</b> Hãy chờ thanh tiến độ và thông báo hoàn tất trước khi chuyển. Phần mềm chủ động chặn chuyển MST khi còn tác vụ đang chạy để tránh ghi nhầm dữ liệu.</div>
+</section>
 
-<section class="card" id="detail"><h2>6. Tải chi tiết hóa đơn và file ZIP</h2>
-<h3>6.1. Tải chi tiết</h3><p>Bấm <b>TẢI CHI TIẾT HÓA ĐƠN</b> để lấy các chi tiết còn thiếu theo khả năng API/cache. Đây là tác vụ riêng với đồng bộ danh sách. Theo dõi tiến độ và kết quả; hóa đơn lỗi/thiếu cần được thử lại sau khi xác định nguyên nhân.</p>
-<h3>6.2. Tải toàn bộ ZIP</h3><ol><li>Chọn khoảng ngày và loại hóa đơn ở phần trên.</li><li>Bấm <b>TẢI TOÀN BỘ FILE ZIP</b>.</li><li>Đọc hộp thoại xác nhận số hóa đơn và thư mục lưu.</li><li>Xác nhận để bắt đầu; chờ ứng dụng kiểm tra/tải từng ZIP.</li></ol>
-<p>ZIP đã có trong kho được bỏ qua. Theo logic hiện tại, hóa đơn có <code>ttxly=6</code> không tải ZIP. ZIP gốc có thể chứa XML, HTML hoặc PDF tùy dữ liệu GDT trả về.</p>
-<div class="warning">Không xóa, di chuyển hoặc đổi tên file ZIP trong khi ứng dụng đang hoạt động. Không phải hóa đơn nào cũng có đủ XML hoặc chi tiết hàng hóa.</div></section>
+<section class="card" id="invoice-login"><h2>5. Đăng nhập hệ thống hóa đơn điện tử GDT</h2>
+<figure class="figure"><img src="huong-dan-assets/02-tai-hoa-don.png" alt="Màn hình tải hóa đơn GDT Local"><figcaption>Hình 2. Màn hình TẢI HÓA ĐƠN với vùng đăng nhập, chọn kỳ dữ liệu và loại hóa đơn.</figcaption></figure>
+<ol><li>Mở tab <b>TẢI HÓA ĐƠN</b>.</li><li>Nhập MST và mật khẩu GDT tương ứng với MST đang làm việc.</li><li>Nếu muốn lưu thông tin đăng nhập, đánh dấu tùy chọn lưu. Khi môi trường hỗ trợ, thông tin được lưu bằng Windows Credential Manager.</li><li>Nhấn <b>ĐĂNG NHẬP</b> hoặc <b>ĐĂNG NHẬP LẠI</b>.</li><li>Nếu GDT hiển thị CAPTCHA, nhập mã theo yêu cầu. Kiểm tra ký tự trước khi gửi.</li><li>Chỉ tiếp tục truy vấn khi ứng dụng báo phiên đăng nhập hợp lệ.</li></ol>
+<div class="note">Phiên đăng nhập GDT khác với phiên DVC/ETAX. Đăng nhập một hệ thống không có nghĩa đã đăng nhập hệ thống còn lại.</div>
+</section>
 
-<section class="card" id="period"><h2>7. Kỳ kê khai và xuất bảng kê</h2>
-<h3>7.1. Cấu hình kỳ kê khai</h3><ol><li>Chọn MST cần cấu hình.</li><li>Tại khu vực kỳ dữ liệu, chọn loại kỳ kê khai của công ty: <b>Tháng</b> hoặc <b>Quý</b>.</li><li>Chọn kỳ/năm phù hợp. Ứng dụng hiển thị kỳ theo cấu hình tương ứng.</li></ol>
-<p>Định dạng kỳ lưu là <code>MM/YYYY</code> với doanh nghiệp kê khai tháng hoặc <code>Qn/YYYY</code> với doanh nghiệp kê khai quý. Khoảng ngày truy vấn GDT không phải là kỳ kê khai.</p>
-<h3>7.2. Gán kỳ cho hóa đơn</h3><ol><li>Chọn các hóa đơn cần gán kỳ bằng cột chọn.</li><li>Chọn kỳ kê khai cần áp dụng.</li><li>Bấm thao tác gán kỳ và xác nhận nếu ứng dụng yêu cầu.</li><li>Kiểm tra lại kỳ hiển thị trên các hóa đơn.</li></ol>
-<h3>7.3. Xuất Excel</h3><ul><li><b>Bảng kê mua vào:</b> xuất dữ liệu hóa đơn mua vào trong khoảng ngày/phạm vi đã chọn.</li><li><b>Bảng kê bán ra:</b> xuất dữ liệu hóa đơn bán ra trong khoảng ngày/phạm vi đã chọn.</li><li><b>Bảng kê giảm thuế 8%:</b> tổng hợp các dòng hàng theo quy tắc của mẫu báo cáo và dữ liệu có sẵn.</li></ul>
-<p>Khi xuất bảng kê mua vào/bán ra, ứng dụng ưu tiên chi tiết hàng hóa từ cache hoặc ZIP/XML. Nếu thiếu chi tiết, có thể xuất dòng tổng hợp hóa đơn và thông báo số hóa đơn chưa có chi tiết. Báo cáo giảm thuế có thể thông báo phần thuế mua vào được ước tính khi thiếu dữ liệu nguồn.</p>
-<div class="danger"><b>Kiểm tra nghiệp vụ bắt buộc:</b> không phải mọi hóa đơn thuế suất 8% đều đủ điều kiện giảm thuế/khấu trừ. Kế toán phải đối chiếu mặt hàng, ngành nghề, thời kỳ, điều kiện chứng từ và quy định hiện hành trước khi sử dụng số liệu kê khai.</div></section>
+<section class="card" id="download"><h2>6. Tải danh sách hóa đơn</h2>
+<h3>6.1. Chọn khoảng thời gian và loại hóa đơn</h3><ol><li>Chọn <b>Từ ngày</b> và <b>Đến ngày</b> cần lấy dữ liệu.</li><li>Chọn kỳ kê khai công ty nếu màn hình có hiển thị cấu hình Tháng/Quý. Kỳ kê khai là thông tin phân loại kế toán, không phải khoảng ngày truy vấn.</li><li>Đánh dấu loại dữ liệu cần lấy: <b>Mua vào</b>, <b>Bán ra</b>, <b>HĐ điện tử</b>, <b>HĐ máy tính tiền</b>.</li><li>Kiểm tra lại ngày và các lựa chọn trước khi tải.</li><li>Nhấn <b>TẢI DỮ LIỆU HÓA ĐƠN</b>.</li></ol>
+<h3>6.2. Theo dõi tiến độ</h3><p>Trong khi chạy, ứng dụng hiển thị trạng thái và thống kê như tổng hóa đơn, mua vào, bán ra, đã có chi tiết, chưa có chi tiết, ZIP đã tải/chưa có ZIP. Các con số là số liệu lưu/đếm trong phạm vi truy vấn và MST hiện hành.</p>
+<h3>6.3. Đối chiếu tải theo tháng</h3><p>Bảng đối chiếu theo tháng giúp nhìn nhanh tháng nào đã tải đủ theo dữ liệu GDT trả về, tháng nào chưa tải hoặc còn thiếu. Nếu tháng chưa có dữ liệu, trạng thái không có nghĩa chắc chắn tháng đó không phát sinh hóa đơn; cần kiểm tra lại ngày truy vấn, loại hóa đơn và quyền truy cập.</p>
+<div class="warning"><b>Không truy vấn liên tục khi gặp HTTP 429.</b> Đây là dấu hiệu nguồn GDT giới hạn tần suất. Dừng thao tác, chờ một khoảng thời gian rồi thử lại. Với HTTP 401/403, kiểm tra và đăng nhập lại phiên.</div>
+</section>
 
-<section class="card" id="tthc"><h2>8. Tra cứu hồ sơ, tờ khai và thông báo XML</h2>
-<figure class="figure"><a href="assets/screenshots/04-tai-ho-so-thue.png" target="_blank" rel="noopener"><img src="assets/screenshots/04-tai-ho-so-thue.png" alt="Giao diện tra cứu và tải hồ sơ thuế XML từ DVC hoặc ETAX" loading="lazy"></a><figcaption>Màn hình tra cứu hồ sơ, chọn nguồn DVC/ETAX, khoảng thời gian và tải XML.</figcaption></figure>
-<h3>8.1. Đăng nhập Dịch vụ công Thuế</h3><ol><li>Chọn tab <b>TẢI TỜ KHAI THUẾ</b>, trang con <b>TRA CỨU &amp; TẢI</b>.</li><li>Nhập tên đăng nhập và mật khẩu DVC của đúng MST đang làm việc.</li><li>Nếu muốn lưu thông tin đăng nhập, chọn tùy chọn lưu bằng Credential Manager.</li><li>Bấm <b>ĐĂNG NHẬP</b>, nhập CAPTCHA trong hộp thoại và xác nhận.</li><li>Chỉ tiếp tục tra cứu sau khi ứng dụng thông báo đăng nhập thành công.</li></ol>
-<h3>8.2. Chọn nguồn, kỳ và ngày</h3><ul><li>Chọn kỳ và năm cần tải theo điều khiển trên màn hình.</li><li>Chọn khoảng Từ ngày/Đến ngày.</li><li>Chọn một nguồn duy nhất: <b>DVC</b> hoặc <b>ETAX</b>.</li><li>Hướng dẫn giao diện phân biệt DVC cho hồ sơ đã nộp trên cổng dịch vụ công và ETAX cho hồ sơ đã nộp trên cổng thuế điện tử trước mốc 01/07/2025. Người dùng phải chọn nguồn phù hợp với hồ sơ thực tế.</li><li>Bấm <b>TẢI TỜ KHAI VÀ THÔNG BÁO XML</b>.</li></ul>
-<p>Ứng dụng chia khoảng tra cứu theo ranh giới tháng dương lịch. Mỗi lượt có thể yêu cầu CAPTCHA. Nhập CAPTCHA mới cho đúng lượt đang hiển thị; không dùng lại CAPTCHA của lượt trước.</p>
-<h3>8.3. Xem kết quả và mở XML</h3><ol><li>Sau khi tra cứu, mở trang con <b>DANH SÁCH TỜ KHAI</b>.</li><li>Dùng bộ lọc Tên tờ khai/Kỳ tính thuế và điều khiển phân trang.</li><li>Kiểm tra Mã hồ sơ, tên tờ khai, kỳ, loại, lần nộp/bổ sung, ngày nộp, trạng thái và trạng thái tải XML.</li><li>Bấm mã hồ sơ hoặc vùng xem tương ứng để mở XML hồ sơ; dùng vùng thông báo để mở XML thông báo mới nhất có sẵn.</li><li>Bấm <b>MỞ THƯ MỤC</b> để xem các file đã tải trên máy.</li></ol>
-<p>Thống kê theo tháng phân biệt hồ sơ, XML hồ sơ, XML thông báo và hồ sơ thiếu XML hồ sơ. XML hợp lệ đã có sẽ được bỏ qua khi chạy lại; file thiếu/lỗi có thể được thử tải lại.</p>
-<div class="warning">Nếu gặp HTTP 401/403 hoặc lỗi tải XML, ứng dụng có thể dừng chuỗi kỳ hiện tại để bảo vệ phiên đăng nhập. Đăng nhập lại nếu cần, kiểm tra log và chạy lại phạm vi còn thiếu. HTTP 429: chờ trước khi thử lại, không gửi request liên tục.</div></section>
+<section class="card" id="detail"><h2>7. Tải chi tiết hóa đơn và file ZIP</h2>
+<figure class="figure"><img src="huong-dan-assets/03-xu-ly-hoa-don.png" alt="Màn hình xử lý hóa đơn"><figcaption>Hình 3. Màn hình XỬ LÝ HÓA ĐƠN với danh sách mua vào/bán ra, bộ lọc, kỳ kê khai và thao tác xử lý.</figcaption></figure>
+<h3>7.1. Tải chi tiết hóa đơn</h3><p>Danh sách hóa đơn và chi tiết hàng hóa là hai lớp dữ liệu khác nhau. Một hóa đơn xuất hiện trong lưới không có nghĩa là chi tiết tên hàng, đơn vị tính, số lượng, đơn giá và thuế đã được tải.</p><ol><li>Mở tab <b>XỬ LÝ HÓA ĐƠN</b>.</li><li>Chọn Mua vào hoặc Bán ra.</li><li>Nhấn <b>TẢI CHI TIẾT HÓA ĐƠN</b> để tải các chi tiết còn thiếu trong phạm vi đang hiển thị/được phần mềm xác định.</li><li>Chờ hoàn tất và xem số đã có chi tiết, chưa có chi tiết, lỗi.</li><li>Với hóa đơn còn lỗi, kiểm tra phiên đăng nhập và thử lại sau; không lặp yêu cầu liên tục.</li></ol>
+<h3>7.2. Tải toàn bộ file ZIP</h3><ol><li>Chọn đúng khoảng ngày và loại hóa đơn.</li><li>Nhấn <b>TẢI TOÀN BỘ FILE ZIP</b>.</li><li>Đọc hộp thoại xác nhận về phạm vi hóa đơn và thư mục lưu.</li><li>Đồng ý để bắt đầu. ZIP hợp lệ đã có trong kho sẽ được bỏ qua; phần mềm không cần tải lại toàn bộ từ đầu.</li><li>Kiểm tra kết quả tải và các hóa đơn còn lỗi/thiếu ZIP.</li></ol>
+<div class="note">Tải danh sách, tải chi tiết và tải ZIP là các tác vụ riêng. Nên thực hiện theo thứ tự: tải danh sách → tải chi tiết → tải ZIP nếu cần lưu trữ bộ hồ sơ hóa đơn.</div>
+</section>
 
-<section class="card" id="files"><h2>9. Vị trí dữ liệu, sao lưu và khôi phục</h2>
-<figure class="figure"><a href="assets/screenshots/01-danh-sach-to-khai.png" target="_blank" rel="noopener"><img src="assets/screenshots/01-danh-sach-to-khai.png" alt="Giao diện danh sách tờ khai thuế GDT Local" loading="lazy"></a><figcaption>Màn hình danh sách tờ khai: mã hồ sơ, kỳ tính thuế, ngày nộp, trạng thái hồ sơ và trạng thái tải XML.</figcaption></figure>
-<p>Dữ liệu người dùng thường nằm tại <code>%APPDATA%\GDT Local</code>, không nằm trong thư mục cài EXE:</p>
-<table><thead><tr><th>Đường dẫn</th><th>Nội dung</th></tr></thead><tbody><tr><td><code>data\app.json</code></td><td>Danh sách MST, tên đơn vị và cấu hình kỳ kê khai.</td></tr><tr><td><code>data\&lt;MST&gt;\&lt;MST&gt;.db</code></td><td>Database SQLite của MST.</td></tr><tr><td><code>data\&lt;MST&gt;\zips</code></td><td>File ZIP hóa đơn.</td></tr><tr><td><code>data\&lt;MST&gt;\html</code></td><td>Tài nguyên hóa đơn HTML/XML/PDF khi có.</td></tr><tr><td><code>data\&lt;MST&gt;\tthc</code></td><td>JSON tra cứu hồ sơ DVC/ETAX.</td></tr><tr><td><code>data\&lt;MST&gt;\tokhai</code></td><td>XML tờ khai và thông báo.</td></tr><tr><td><code>backup</code></td><td>Các file ZIP backup toàn MST.</td></tr><tr><td><code>logs</code></td><td>Nhật ký ứng dụng.</td></tr></tbody></table>
-<h3>Sao lưu</h3><p>Nên sao lưu định kỳ toàn bộ thư mục của từng MST, hoặc dùng lệnh backup trong gói mã nguồn:</p><pre><code>python src\gdt_local.py backup --mst &lt;MST&gt;</code></pre><p>Muốn lưu sang ổ khác:</p><pre><code>python src\gdt_local.py backup --mst &lt;MST&gt; --out D:\GDT_Backup</code></pre>
-<h3>Khôi phục</h3><pre><code>python src\gdt_local.py restore --mst &lt;MST&gt; --file D:\GDT_Backup\&lt;file_backup.zip&gt;</code></pre>
-<p>Đóng ứng dụng trước khi khôi phục. Chọn đúng MST và đúng bản backup. Cơ chế restore kiểm tra archive/manifest/database và tạo backup an toàn của dữ liệu hiện tại trước khi thay thế theo quy trình trong tài liệu kỹ thuật.</p>
-<div class="danger">Không xóa thư mục <code>data</code>, không chép đè database khi ứng dụng đang chạy và không chỉ backup file DB nếu cần bảo toàn cả ZIP/XML.</div></section>
+<section class="card" id="process"><h2>8. Xử lý và phân loại hóa đơn</h2>
+<h3>8.1. Bộ lọc và phân trang</h3><p>Sử dụng các ô lọc ở cuối hoặc phía trên lưới để thu hẹp danh sách theo số hóa đơn, MST đối tác, tên người mua/bán, trạng thái, kết quả, kỳ kê khai và các tiêu chí có sẵn. Dùng nút trang trước/sau để chuyển trang. Bộ lọc giúp làm việc trên danh sách; nó không thay đổi dữ liệu gốc tại GDT.</p>
+<h3>8.2. Gán kỳ kê khai</h3><ol><li>Chọn các hóa đơn cần cập nhật bằng ô checkbox.</li><li>Nhập kỳ kê khai theo định dạng phù hợp: <code>MM/YYYY</code> nếu khai tháng hoặc <code>Qn/YYYY</code> nếu khai quý.</li><li>Nhấn <b>GÁN KỲ</b>/<b>GÁN KỲ KÊ KHAI</b>.</li><li>Kiểm tra cột Kỳ kê khai sau khi cập nhật.</li></ol>
+<p>Có thể dùng thao tác chọn tất cả các dòng đang hiển thị rồi gán hàng loạt. Hãy kiểm tra bộ lọc trước khi chọn tất cả để tránh gán nhầm kỳ cho các hóa đơn ngoài phạm vi dự kiến.</p>
+<h3>8.3. Phương thức thanh toán TM/CK</h3><p>Cột <b>TM/CK</b> cho phép kế toán cập nhật/phân loại phương thức thanh toán theo dữ liệu chứng từ đang có. Một số thao tác có thể thực hiện trực tiếp trên dòng hoặc gán hàng loạt qua thanh công cụ. Cần đối chiếu hợp đồng, chứng từ thanh toán và quy định hiện hành; không xem giá trị phần mềm tự hiển thị là bằng chứng thanh toán.</p>
+<h3>8.4. Đánh dấu nhập kho/xuất kho</h3><p>Ở danh sách mua vào, cột tương ứng là <b>Nhập kho</b>; ở danh sách bán ra là <b>Xuất kho</b>. Có thể bật/tắt từng dòng hoặc chọn nhiều dòng và dùng chức năng gán tồn kho. Đây là cờ theo dõi nội bộ, không phải phiếu nhập/xuất kho hay bút toán kế toán.</p>
+<h3>8.5. Tra cứu hóa đơn liên quan và nhà cung cấp</h3><p>Với một số hóa đơn máy tính tiền SCO và trạng thái phù hợp, ứng dụng có thể tra cứu danh sách hóa đơn liên quan theo dữ liệu GDT trả về. Kết quả được lưu để tránh gọi lại không cần thiết; trường hợp lỗi mạng/phiên hết hạn có thể thử lại khi đăng nhập hợp lệ. Danh mục nhà cung cấp giải pháp hóa đơn được cập nhật từ nguồn dữ liệu dùng chung; liên kết tra cứu chỉ hiển thị khi đã có thông tin được xác minh.</p>
+<div class="warning">Các cột “Trạng thái hóa đơn”, “Kết quả kiểm tra”, “Kiểm tra nội bộ”, “TM/CK”, “Nhập kho/Xuất kho” có ý nghĩa khác nhau. Trạng thái tải hoặc cờ nội bộ không phải kết luận về tính hợp pháp, hợp lệ hay khả năng khấu trừ thuế.</div>
+</section>
 
-<section class="card" id="trouble"><h2>10. Xử lý sự cố</h2>
-<table><thead><tr><th>Thông báo/hiện tượng</th><th>Nguyên nhân có thể</th><th>Cách xử lý</th></tr></thead><tbody>
-<tr><td>Không xác minh được bản quyền</td><td>Mất kết nối, endpoint sai, server lỗi hoặc cấu hình thời gian</td><td>Kiểm tra Internet/ngày giờ; thử lại sau. Không coi lỗi kết nối là license hết hạn.</td></tr>
-<tr><td>License có nhưng thiết bị chưa được cấp quyền</td><td>Máy chưa đăng ký hoặc yêu cầu đang chờ duyệt</td><td>Bấm ĐĂNG KÝ THIẾT BỊ và liên hệ tác giả nếu cần duyệt.</td></tr>
-<tr><td>Đăng nhập GDT thất bại</td><td>Sai mật khẩu, CAPTCHA sai hoặc phiên cũ</td><td>Đăng nhập lại và nhập CAPTCHA mới.</td></tr>
-<tr><td>HTTP 401/403</td><td>Token/session hết hạn hoặc bị cổng từ chối</td><td>Dừng tác vụ, đăng nhập lại rồi thử lại phạm vi chưa hoàn tất.</td></tr>
-<tr><td>HTTP 429</td><td>Truy vấn vượt giới hạn tần suất</td><td>Chờ tối thiểu 5–10 phút hoặc theo thông báo, sau đó chạy lại một lần.</td></tr>
-<tr><td>Hóa đơn chưa có chi tiết</td><td>Chưa gọi API detail hoặc nguồn không trả dữ liệu chi tiết</td><td>Chạy TẢI CHI TIẾT HÓA ĐƠN; xem lỗi nếu vẫn thiếu.</td></tr>
-<tr><td>Không thấy XML tờ khai</td><td>Chọn sai nguồn/kỳ, chưa đăng nhập, hồ sơ không có file hoặc lượt tải bị dừng</td><td>Kiểm tra nguồn DVC/ETAX, ngày, trạng thái tải và thư mục XML của MST.</td></tr>
-<tr><td>Không chuyển được MST</td><td>Đang có worker hoặc tác vụ tải/tra cứu</td><td>Chờ tác vụ hoàn tất rồi chuyển MST.</td></tr>
-<tr><td>File XML không mở</td><td>Windows chưa liên kết ứng dụng đọc XML hoặc file hỏng</td><td>Kiểm tra file tồn tại/hợp lệ và cài/đặt iTaxViewer hoặc ứng dụng phù hợp.</td></tr>
+<section class="card" id="reports"><h2>9. Xuất báo cáo Excel</h2>
+<p>Trên màn hình xử lý hóa đơn, mở menu <b>BÁO CÁO</b>. Tùy quyền license và dữ liệu hiện có, phần mềm cung cấp các loại báo cáo:</p>
+<table><thead><tr><th>Báo cáo</th><th>Mục đích</th><th>Trước khi xuất</th></tr></thead><tbody>
+<tr><td>Bảng kê mua vào</td><td>Tổng hợp hóa đơn đầu vào theo phạm vi lựa chọn.</td><td>Kiểm tra chi tiết hàng hóa, kỳ kê khai và phương thức thanh toán.</td></tr>
+<tr><td>Bảng kê bán ra</td><td>Tổng hợp hóa đơn đầu ra theo phạm vi lựa chọn.</td><td>Kiểm tra ngày hóa đơn, người mua, doanh thu và tiền thuế.</td></tr>
+<tr><td>Bảng kê giảm thuế GTGT 8%</td><td>Hỗ trợ lập bảng kê theo mẫu/chức năng đang được phần mềm hỗ trợ.</td><td>Kiểm tra hàng hóa/dịch vụ có thuộc đối tượng được giảm thuế trong kỳ hay không.</td></tr>
 </tbody></table>
-<p>Khi liên hệ hỗ trợ, gửi ảnh thông báo lỗi, thời điểm xảy ra, phiên bản ứng dụng và log đã loại bỏ thông tin nhạy cảm. Không gửi mật khẩu, token, CAPTCHA, private key hoặc toàn bộ thư mục dữ liệu nếu chưa có kênh chuyển giao an toàn.</p></section>
-
-<section class="card" id="safety"><h2>11. Lưu ý an toàn và trách nhiệm sử dụng</h2><ul><li>Chỉ thao tác với MST mà bạn được ủy quyền.</li><li>Không chỉnh sửa trực tiếp database, file cấu hình, public key hoặc dữ liệu License Server nếu không có hướng dẫn kỹ thuật.</li><li>Không chia sẻ tài khoản GDT/DVC/ETAX và không lưu mật khẩu trên máy dùng chung.</li><li>Không xem file ZIP/XML là bằng chứng duy nhất cho tính hợp lệ của hóa đơn.</li><li>Đối chiếu tổng số hóa đơn và số tiền với cổng thuế trước khi lập tờ khai.</li><li>Tuân thủ chính sách truy cập, giới hạn truy vấn và CAPTCHA của cổng thuế.</li></ul>
+<p>Menu báo cáo có thể tách lựa chọn xuất toàn bộ dữ liệu hoặc xuất theo kỳ. Chọn đúng phạm vi, chọn nơi lưu file và chờ thông báo hoàn tất.</p>
+<h3>9.1. Kiểm tra file sau khi xuất</h3><ol><li>Mở file Excel vừa tạo.</li><li>Kiểm tra MST, tên đơn vị, kỳ báo cáo và số lượng hóa đơn.</li><li>Đối chiếu tổng tiền trước thuế, tiền thuế và tổng thanh toán với dữ liệu nguồn.</li><li>Rà soát hóa đơn thiếu chi tiết hàng hóa. Khi thiếu chi tiết, báo cáo có thể dùng dữ liệu tổng hợp hoặc thể hiện số hóa đơn chưa có chi tiết.</li><li>Kiểm tra các trường hợp tiền thuế được ước tính theo quy tắc template nếu có cảnh báo.</li><li>Chỉnh sửa/hoàn thiện theo nghiệp vụ kế toán trước khi dùng kê khai.</li></ol>
+<div class="warning"><b>Riêng bảng kê giảm thuế 8%:</b> phần mềm chỉ hỗ trợ trích xuất và tổng hợp theo dữ liệu/mẫu. Kế toán phải tự xác định hàng hóa, dịch vụ có đủ điều kiện giảm thuế theo quy định áp dụng tại thời điểm phát sinh. Không sử dụng file xuất như một kết luận pháp lý tự động.</div>
 </section>
-<div class="doc-actions"><a href="../index.html">Về trang giới thiệu GDT Local</a><a class="secondary" href="https://zalo.me/g/nuhag4x3fcigmfipb6lj" target="_blank" rel="noopener">Nhóm Zalo hỗ trợ</a><a class="secondary" href="https://drive.google.com/drive/folders/12k_wJaOF6xCQo_cJpvQlJSyam1aPtN4p?usp=sharing" target="_blank" rel="noopener">Tải phần mềm</a></div>
-</div></div></main><footer>GDT Local · Hướng dẫn sử dụng · Copyright by Huỳnh Đức Tùng, 2026</footer>
+
+<section class="card" id="tax"><h2>10. Tra cứu hồ sơ, tải tờ khai và thông báo XML</h2>
+<figure class="figure"><img src="huong-dan-assets/04-tai-ho-so-thue.png" alt="Màn hình tải tờ khai thuế"><figcaption>Hình 4. Màn hình TẢI TỜ KHAI THUẾ: đăng nhập Dịch vụ công Thuế, chọn nguồn và kỳ tra cứu.</figcaption></figure>
+<h3>10.1. Chọn nguồn tra cứu</h3><p>Mở tab <b>TẢI TỜ KHAI THUẾ</b>, trang <b>TRA CỨU &amp; TẢI</b>. Chọn đúng nguồn:</p>
+<ul><li><b>DVC:</b> tra cứu hồ sơ đã nộp trên Cổng Dịch vụ công Thuế theo phạm vi dữ liệu của cổng.</li><li><b>ETAX:</b> tra cứu hồ sơ đã nộp trên hệ thống thuế điện tử ETAX theo phạm vi dữ liệu của cổng.</li></ul>
+<p>Hướng dẫn trong ứng dụng phân biệt hồ sơ DVC sau mốc 01/07/2025 và hồ sơ ETAX trước mốc này. Đây là gợi ý chọn nguồn; nếu cơ quan Thuế/cổng thay đổi cách lưu hồ sơ, cần kiểm tra trực tiếp nguồn phù hợp. Ứng dụng không tự động chuyển nguồn thay người dùng.</p>
+<h3>10.2. Đăng nhập và tải</h3><ol><li>Nhập tên đăng nhập và mật khẩu DVC/ETAX của MST hiện hành.</li><li>Bật lưu thông tin đăng nhập nếu muốn; thông tin được quản lý riêng theo MST khi môi trường hỗ trợ.</li><li>Nhấn <b>ĐĂNG NHẬP</b>.</li><li>Chọn kỳ, năm hoặc khoảng Từ ngày/Đến ngày theo giao diện.</li><li>Nhấn <b>TẢI TỜ KHAI VÀ THÔNG BÁO XML</b>.</li><li>Nếu cổng yêu cầu CAPTCHA, nhập mã được hiển thị cho lượt tra cứu đó.</li><li>Chờ tiến độ và thống kê tổng hồ sơ, XML đã tải, chưa có XML và lỗi tải.</li></ol>
+<h3>10.3. Xem danh sách và mở XML</h3><p>Chuyển sang trang <b>DANH SÁCH TỜ KHAI</b>. Có thể lọc theo tên tờ khai và kỳ tính thuế; bảng hiển thị mã hồ sơ, tên tờ khai/phụ lục, kỳ tính thuế, loại tờ khai, lần nộp, lần bổ sung, ngày nộp, trạng thái hồ sơ, trạng thái XML và cơ quan thuế tiếp nhận. Dùng thao tác Xem hoặc mở thư mục XML theo nút trên giao diện. File XML có thể mở bằng ứng dụng tương thích như iTaxViewer nếu đã cài.</p>
+<div class="note">Khi chạy lại cùng khoảng ngày, các file XML hợp lệ đã có thường được bỏ qua; file thiếu/lỗi có thể được thử lại. Nếu phiên bị từ chối HTTP 401/403, đăng nhập lại trước khi tiếp tục. Không lặp liên tục khi gặp giới hạn tần suất.</div>
+</section>
+
+<section class="card" id="payment"><h2>11. Tải giấy nộp tiền</h2>
+<p>Phiên bản mã nguồn đi kèm có tab <b>TẢI GIẤY NỘP TIỀN</b>. Chức năng này dùng phiên đăng nhập Dịch vụ công Thuế đã tạo ở khu vực Tải tờ khai; khi phiên còn hiệu lực, thường không cần đăng nhập lại.</p>
+<ol><li>Mở tab <b>TẢI GIẤY NỘP TIỀN</b>.</li><li>Nhập thông tin đăng nhập DVC nếu chưa đăng nhập. Nếu đã có phiên dùng chung hợp lệ, ứng dụng hiển thị trạng thái phiên.</li><li>Chọn nguồn nộp: <b>Nộp tại Cổng eTax của TCT</b> hoặc <b>Nộp tại các kênh khác</b>, tùy chứng từ cần tra cứu.</li><li>Chọn kỳ/ngày theo giao diện.</li><li>Nhấn <b>TẢI GIẤY NỘP TIỀN</b> và nhập CAPTCHA nếu cổng yêu cầu.</li><li>Theo dõi thống kê tổng giấy nộp tiền, XML đã tải, chưa có XML và lỗi tải.</li><li>Mở trang <b>DANH SÁCH GIẤY NỘP TIỀN</b> để kiểm tra hồ sơ và file XML đã tải.</li></ol>
+<figure class="figure"><img src="huong-dan-assets/07-tai-giay-nop-tien.webp" alt="Màn hình đăng nhập và tải giấy nộp tiền"><figcaption>Hình 5. Màn hình đăng nhập Dịch vụ công Thuế và thiết lập kỳ dữ liệu cần tải.</figcaption></figure>
+<h3>11.1. Chọn nguồn nộp và khoảng thời gian</h3><ul><li><b>Nộp tại Cổng eTax của TCT:</b> chọn khi cần tra cứu chứng từ được nộp qua cổng eTax của Tổng cục Thuế.</li><li><b>Nộp tại các kênh khác:</b> chọn khi cần tra cứu chứng từ thuộc nguồn nộp khác mà cổng hỗ trợ.</li><li>Chọn tháng/năm hoặc nhập Từ ngày/Đến ngày theo yêu cầu tra cứu. Kiểm tra kỹ khoảng thời gian trước khi tải.</li></ul>
+<h3>11.2. Đọc kết quả tải</h3><p>Các chỉ số trên màn hình gồm tổng giấy nộp tiền, XML đã tải, chưa có XML và lỗi tải. Bảng tổng hợp theo tháng giúp kiểm tra nguồn nộp, tổng chứng từ, số XML đã tải, số còn thiếu và kết quả xử lý. Trạng thái “Không có giấy nộp tiền” chỉ phản ánh kết quả truy vấn theo nguồn và khoảng thời gian đã chọn.</p>
+<figure class="figure"><img src="huong-dan-assets/08-danh-sach-giay-nop-tien.png" alt="Danh sách giấy nộp tiền đã tải"><figcaption>Hình 6. Danh sách giấy nộp tiền với số chứng từ, ngày nộp, nội dung, kỳ thuế, số tiền, trạng thái và thao tác mở XML.</figcaption></figure>
+<h3>11.3. Kiểm tra và mở XML</h3><ol><li>Chuyển sang trang <b>DANH SÁCH GIẤY NỘP TIỀN</b>.</li><li>Kiểm tra số chứng từ, ngày nộp, nội dung nộp, kỳ thuế, số tiền và trạng thái.</li><li>Nhấn <b>Mở XML</b> tại dòng tương ứng để xem file XML đã tải.</li><li>Dùng bộ lọc Nội dung nộp, Kỳ thuế hoặc Trạng thái để tìm chứng từ cần kiểm tra.</li><li>Đối chiếu với thông tin ngân hàng/kho bạc và sổ kế toán; xử lý riêng các chứng từ có trạng thái lỗi hoặc chưa có XML.</li></ol>
+<div class="warning">Chỉ tải và lưu chứng từ được cổng trả về. GDT Local không tự thực hiện thanh toán, không xác nhận khoản tiền đã được ngân hàng/kho bạc hạch toán đúng nghĩa vụ thuế và không thay thế việc đối chiếu sổ kế toán.</div>
+</section>
+
+<section class="card" id="backup"><h2>12. Dữ liệu, thư mục lưu và sao lưu</h2>
+<p>Dữ liệu nghiệp vụ được tách theo MST và lưu cục bộ trên máy. Thư mục mặc định:</p>
+<pre><code>%APPDATA%\GDT Local\
+  data\
+    app.json
+    &lt;MST&gt;\
+      &lt;MST&gt;.db
+      zips\
+      html\
+      tthc\
+      tokhai\
+  backup\
+  logs\</code></pre>
+<ul><li><b>app.json:</b> danh sách MST/tên đơn vị và cấu hình ứng dụng; không phải nơi lưu mật khẩu/token.</li><li><b>MST.db:</b> cơ sở dữ liệu SQLite riêng của MST.</li><li><b>zips/html:</b> file hóa đơn và dữ liệu chi tiết/tài nguyên liên quan.</li><li><b>tthc:</b> dữ liệu tra cứu hồ sơ DVC/ETAX.</li><li><b>tokhai:</b> XML tờ khai và thông báo đã tải.</li><li><b>backup:</b> file sao lưu ZIP.</li><li><b>logs:</b> nhật ký ứng dụng phục vụ kiểm tra lỗi.</li></ul>
+<h3>12.1. Sao lưu</h3><p>Nếu bản phát hành có cung cấp công cụ backup, thực hiện theo hướng dẫn kỹ thuật đi kèm. Với bản mã nguồn, có thể dùng lệnh:</p><pre><code>python src\\gdt_local.py backup --mst &lt;MST&gt;</code></pre>
+<p>Có thể chỉ định thư mục đích bằng tham số <code>--out</code>. Sao lưu nên được chép thêm sang ổ cứng/thiết bị khác, không chỉ để cùng ổ với máy đang chạy.</p>
+<h3>12.2. Khôi phục</h3><p>Đóng GDT Local trước khi khôi phục. Với bản mã nguồn:</p><pre><code>python src\\gdt_local.py restore --mst &lt;MST&gt; --file &lt;duong_dan_backup.zip&gt;</code></pre>
+<p>Chỉ chọn đúng file backup và đúng MST. Công cụ kiểm tra gói sao lưu và tạo bản sao an toàn của dữ liệu hiện tại trước khi thay thế theo cơ chế được triển khai.</p>
+<div class="warning">Không tự xóa, đổi tên hoặc di chuyển thư mục dữ liệu khi ứng dụng đang chạy. Không chỉ sao chép riêng file DB nếu cần khôi phục đầy đủ cả ZIP, XML và tài nguyên liên quan.</div>
+</section>
+
+<section class="card" id="trouble"><h2>13. Xử lý sự cố thường gặp</h2>
+<table><thead><tr><th>Hiện tượng</th><th>Nguyên nhân có thể</th><th>Cách xử lý</th></tr></thead><tbody>
+<tr><td>Không chọn được MST / không mở màn hình nghiệp vụ</td><td>License chưa hợp lệ, thiết bị chưa được cấp quyền hoặc lỗi kết nối License Server.</td><td>Kiểm tra Internet, MST, trạng thái license; đăng ký thiết bị hoặc liên hệ ICT.</td></tr>
+<tr><td>GDT yêu cầu CAPTCHA</td><td>Cổng yêu cầu xác thực bổ sung.</td><td>Nhập CAPTCHA mới hiển thị; kiểm tra ký tự trước khi gửi.</td></tr>
+<tr><td>HTTP 401/403</td><td>Phiên đăng nhập hết hạn hoặc bị cổng từ chối.</td><td>Đăng nhập lại đúng tài khoản/MST; không tái sử dụng phiên cũ.</td></tr>
+<tr><td>HTTP 429</td><td>Truy vấn quá nhanh hoặc bị giới hạn tần suất.</td><td>Dừng thao tác, chờ rồi thử lại; không bấm tải liên tục.</td></tr>
+<tr><td>Danh sách có hóa đơn nhưng thiếu tên hàng/chi tiết</td><td>Chưa chạy tác vụ tải chi tiết hoặc tải chi tiết bị lỗi.</td><td>Chạy TẢI CHI TIẾT HÓA ĐƠN; xem số lỗi/thiếu và thử lại sau.</td></tr>
+<tr><td>Thiếu file ZIP</td><td>Chưa tải ZIP, hóa đơn bị bỏ qua theo trạng thái hoặc nguồn trả lỗi.</td><td>Chạy TẢI TOÀN BỘ FILE ZIP; kiểm tra kết quả và trạng thái hóa đơn.</td></tr>
+<tr><td>Không tìm thấy tờ khai</td><td>Chọn sai nguồn, sai ngày/kỳ hoặc hồ sơ không có trên nguồn đã chọn.</td><td>Kiểm tra mốc thời gian, nguồn DVC/ETAX và tài khoản đăng nhập.</td></tr>
+<tr><td>XML không mở được</td><td>File tải lỗi, thiếu ứng dụng đọc XML hoặc file không còn đúng vị trí.</td><td>Tải lại XML nếu có thể; dùng iTaxViewer/ứng dụng phù hợp.</td></tr>
+<tr><td>Không chuyển được MST</td><td>Còn tác vụ nền đang chạy.</td><td>Chờ tác vụ kết thúc rồi chuyển MST.</td></tr>
+<tr><td>Không thấy dữ liệu sau đổi máy</td><td>Dữ liệu lưu cục bộ ở máy cũ.</td><td>Khôi phục backup đầy đủ của đúng MST.</td></tr>
+</tbody></table>
+</section>
+
+<section class="card" id="limits"><h2>14. Lưu ý quan trọng và giới hạn</h2>
+<ul><li>GDT Local làm việc một MST tại một thời điểm; luôn kiểm tra MST đang làm việc trước khi tải hoặc xuất báo cáo.</li><li>Danh sách hóa đơn, chi tiết hóa đơn và file ZIP là các lớp dữ liệu khác nhau; cần kiểm tra trạng thái từng lớp.</li><li>Không tự động nộp tờ khai hoặc giấy nộp tiền thay người dùng.</li><li>Không tự kết luận tính hợp lệ pháp lý của hóa đơn, chi phí, điều kiện khấu trừ hoặc giảm thuế.</li><li>CAPTCHA phải được người dùng nhập/xác nhận; phần mềm không cam kết tự động vượt CAPTCHA.</li><li>GDT, DVC, ETAX và License Server là các hệ thống bên ngoài; API, giao diện, CAPTCHA, giới hạn truy vấn và chính sách có thể thay đổi.</li><li>Quyền sử dụng thực tế phụ thuộc license và cấu hình License Server. Một số chức năng có thể bị giới hạn theo gói.</li><li>Trước khi dùng dữ liệu vào kê khai chính thức, kế toán phải đối chiếu với hóa đơn gốc, chứng từ và quy định hiện hành.</li></ul>
+<p><b>Hỗ trợ:</b> Liên hệ đơn vị cung cấp phần mềm qua thông tin được ghi trong bộ cài/trang giới thiệu GDT Local. Khi gửi yêu cầu hỗ trợ, mô tả MST (nếu được phép), thao tác đã thực hiện, thời điểm xảy ra lỗi và ảnh chụp đã che dữ liệu nhạy cảm.</p>
+</section>
+<section class="card" id="update"><h2>15. Kiểm tra và cập nhật phiên bản GDT Local</h2>
+<p>GDT Local có cơ chế kiểm tra thông tin phiên bản mới. Khi phát hiện bản phát hành mới, phần mềm hiển thị hộp thoại thông báo gồm phiên bản hiện tại, phiên bản mới, ngày phát hành và nội dung thay đổi.</p>
+<figure class="figure"><img src="huong-dan-assets/06-cap-nhat-tu-dong.webp" alt="Hộp thoại thông báo có phiên bản GDT Local mới"><figcaption>Hình 6. Hộp thoại thông báo phiên bản mới và ghi chú phát hành.</figcaption></figure>
+<h3>15.1. Cách cập nhật</h3><ol><li>Khởi động GDT Local và chờ ứng dụng kiểm tra phiên bản.</li><li>Nếu xuất hiện thông báo có phiên bản mới, đọc phiên bản hiện tại, phiên bản mới, ngày phát hành và nội dung cập nhật.</li><li>Chọn <b>Yes</b> nếu muốn tải và cài đặt bản cập nhật.</li><li>Thực hiện theo hướng dẫn của trình cập nhật. Nếu Windows hiển thị yêu cầu xác nhận, kiểm tra nguồn cài đặt trước khi đồng ý.</li><li>Chọn <b>No</b> nếu chưa muốn cập nhật; có thể tiếp tục sử dụng phiên bản hiện tại trong phạm vi hệ thống còn hỗ trợ.</li><li>Sau khi cập nhật, mở lại phần mềm và kiểm tra số phiên bản hiển thị.</li></ol>
+<div class="warning"><b>Trước khi cập nhật:</b> hoàn tất hoặc dừng các tác vụ tải đang chạy; sao lưu dữ liệu quan trọng. Không tắt máy hoặc kết thúc tiến trình cập nhật giữa chừng. Chỉ cài đặt bản cập nhật được thông báo từ cơ chế cập nhật chính thức của GDT Local.</div>
+<h3>15.2. Nếu cập nhật không thành công</h3><ul><li>Kiểm tra kết nối Internet và quyền ghi/cài đặt của Windows.</li><li>Đóng GDT Local rồi khởi động lại, kiểm tra thông báo phiên bản.</li><li>Không tự xóa thư mục dữ liệu trong <code>%APPDATA%\GDT Local\</code>.</li><li>Ghi lại phiên bản hiện tại, thông báo lỗi và thời điểm xảy ra để gửi bộ phận hỗ trợ.</li></ul>
+</section>
+
+</main></div>
+<footer>GDT Local · Hướng dẫn sử dụng cho người mới bắt đầu · Nội dung biên soạn theo mã nguồn trong gói được cung cấp.</footer>
 </body></html>
