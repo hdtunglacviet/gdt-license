@@ -1,17 +1,17 @@
 {
     "product":  "GDT Local",
     "channel":  "stable",
-    "latest_version":  "2026.12.04",
-    "minimum_supported_version":  "2026.12.01",
-    "release_date":  "2026-12-04",
-    "mandatory":  true,
+    "latest_version":  "2026.12.19",
+    "minimum_supported_version":  "2026.10.01",
+    "release_date":  "2026-12-19",
+    "mandatory":  false,
     "installer":  {
-                      "filename":  "GDT_Local_Setup_2026.12.04.exe",
-                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v2026.12.04/GDT_Local_Setup_2026.12.04.exe",
-                      "size_bytes":  152578425,
-                      "sha256":  "e705d252c89b3e8a6199b95c28537b8fc0f750503d8f3877500a1b1d9c7dc734"
+                      "filename":  "GDT_Local_Setup_2026.12.19.exe",
+                      "download_url":  "https://github.com/hdtunglacviet/gdt-license/releases/download/v2026.12.19/GDT_Local_Setup_2026.12.19.exe",
+                      "size_bytes":  182054799,
+                      "sha256":  "97bb43187b791fc229247348c113559b90732d65718ba851044d9c9df0e8eae0"
                   },
     "release_notes":  [
-                          "Cap nhat GDT Local 2026.12.04"
+                          "GDT Local 2026.12.19: Đăng nhập cổng dịch vụ công cục thuế để tải giấy nộp tiền để biết được công ty đã nộp thuế thành công những  khoản nào"
                       ]
 }
